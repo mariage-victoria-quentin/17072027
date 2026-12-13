@@ -282,11 +282,11 @@
 </style><style id="vq-roue-css">/* V&Q · La roue de l’Amour */
 button.floral-accent{pointer-events:auto;cursor:pointer;background:none;border:0;padding:0;touch-action:manipulation;transition:opacity .25s}
 button.floral-accent:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:48%}
-button.floral-accent:after{content:"✦";position:absolute;top:15px;left:45px;color:#c58d3f;font:26px/1 Georgia;animation:vq-glint 5s infinite}
+button.floral-accent:after{content:"✦";position:absolute;top:8px;left:50px;color:#ba822f;font:26px/1 Georgia;text-shadow:17px 9px 0 #e4b46a;opacity:.72;pointer-events:none}
 button.floral-accent .petal{transition:scale .3s}
 button.floral-accent:is(:hover,:focus-visible){opacity:1}
 button.floral-accent:is(:hover,:focus-visible) .petal{scale:1.32}
-@keyframes vq-glint{0%,32%,100%{opacity:0;transform:scale(.3)}13%{opacity:1;transform:scale(1.05) rotate(90deg)}}
+@keyframes vq-glint{0%,26%,100%{opacity:.22;transform:scale(.66)}9%{opacity:1;transform:scale(1.03)}16%{opacity:.52;transform:scale(.8)}20%{opacity:.9;transform:scale(.91)}}
 #vql{--wine:#9a3644;--brass:#a97430;--forest:#35412b;--sheet:#fffaf0;--d:var(--vq-font-display);--read:var(--vq-font-reading);--ui:var(--vq-font-ui);--diam:min(442px,58dvh,60vw);padding:0;border:1px solid #fff4d8;background:#ffefd6;color:var(--forest);width:min(760px,94vw);max-width:94vw;max-height:94dvh;margin:auto;overflow:auto;overscroll-behavior:contain;border-radius:21px;box-shadow:0 25px 110px #120d0770;isolation:isolate;text-align:center;font:1rem/1.5 var(--read);scrollbar-width:thin}
 #vql[open]{animation:vq-dawn .44s ease-out}
 #vql::backdrop{background:rgba(22,28,17,.71);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
@@ -385,15 +385,14 @@ button.floral-accent:is(:hover,:focus-visible) .petal{scale:1.32}
 #vql .picture{background-origin:padding-box}
 @media(max-height:600px) and (max-width:574px){#vql .garden:not(.reading){padding:42px 12px 29px}#vql .disc{margin:24px auto}#vql .go{min-height:44px;padding:10px 19px}}
 @media(max-width:670px){#vql .x{width:42px;height:42px}#vql .start .kicker:after,#vql .start .kicker:before{display:none}#vql .start h2{background:radial-gradient(ellipse closest-side,#fff3df85,#fff3df00)}}
-@keyframes vq-sway{0%,16%,100%{rotate:0deg;filter:brightness(1)}4%{rotate:4deg;filter:brightness(1.12)}8%{rotate:-3deg;filter:brightness(.96)}12%{rotate:2deg;filter:brightness(1.1)}}
-@keyframes vq-pulse{0%,17%,100%{opacity:1}8%{opacity:.68}}
+@keyframes vq-sway{0%,16%,100%{rotate:0deg;filter:brightness(1)}4%{rotate:3deg;filter:brightness(1.12)}8%{rotate:-3deg;filter:brightness(.96)}12%{rotate:2deg;filter:brightness(1.1)}}
 @media(prefers-reduced-motion:no-preference){
- button.floral-accent{animation:vq-sway 7s ease-in-out infinite}
- button.floral-accent .petal{animation:vq-pulse 7s ease-in-out infinite}
- button.floral-accent:after{animation-duration:7s}
+ button.floral-accent.vq-in-view{animation:vq-sway 8s ease-in-out .35s infinite}
+ button.floral-accent.vq-in-view:after{animation:vq-glint 8s ease-in-out .22s infinite}
+ button.floral-accent.vq-in-view:is(:hover,:focus-visible):after{animation:none;opacity:1}
+ button.floral-accent.vq-in-view:is(:hover,:focus-visible){animation:none}
 }
 .section-kicker-floral>button.floral-accent{opacity:.98}
-.section-kicker-floral>button.floral-accent:after{content:"✧  " attr(data-hint);font:italic 600 21px/1.05 var(--vq-font-reading);position:absolute;color:#86512b;top:88px;left:34px;width:96px;text-align:center;letter-spacing:0;text-transform:none;transform:rotate(-12deg);animation:none;opacity:1}
 .section-kicker-floral>button.floral-accent.light:after,.section-kicker-floral.light>button.floral-accent:after{color:#ffdc95}
 #vql .byline{font:italic 400 1.65rem/1.15 var(--d);color:var(--wine);margin:8px 0 0}
 #vql .vqsave{font:500 .9rem/1.35 var(--ui);margin:14px auto 0;padding-top:4px;border-top:1px solid #d6bd9488}
@@ -402,17 +401,8 @@ button.floral-accent:is(:hover,:focus-visible) .petal{scale:1.32}
 #vqForm p{font:400 .86rem/1.35 var(--ui);margin:3px 0 12px}
 #vqForm>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
 #vqForm input{display:block;width:100%;margin-top:4px;font:1rem/1.25 var(--read);background:#fffef9;color:#35412b;border:1px solid #be955f;border-radius:7px;min-width:0;padding:10px}
-#vqForm button,#vqConsent button{font:500 1rem/1.2 var(--read,var(--vq-font-reading));border-radius:25px;padding:10px 22px;min-height:42px;color:white;background:#85394a;border:0;margin:12px auto 0}
+#vqForm button{font:500 1rem/1.2 var(--read,var(--vq-font-reading));border-radius:25px;padding:10px 22px;min-height:42px;color:white;background:#85394a;border:0;margin:12px auto 0}
 #vql .vqsave+.go{margin-top:12px}
-#vqPrefs{display:block;cursor:pointer;width:100%;border:0;background:#35412b;color:#fff4db;text-decoration:underline;text-underline-offset:3px;font:400 .9rem/1.4 var(--vq-font-reading);padding:16px}
-#vqConsent{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:14px;z-index:2050;width:min(385px,calc(100vw - 28px));padding:17px 20px;max-height:62dvh;overflow:auto;color:#344128;background:#fffaf0;border:1px solid #c3975c;border-radius:16px;box-shadow:0 6px 36px #30271835;font:400 .88rem/1.35 var(--vq-font-ui)}
-#vqConsent[hidden],body:has(dialog[open]) #vqConsent,body:has(.vq-gift-overlay.open) #vqConsent{display:none!important}
-#vqConsent strong{font:500 1.28rem/1.2 var(--vq-font-display)}
-#vqConsent p{margin:5px 0}
-#vqConsent summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-#vqConsent>div{display:flex;gap:12px}
-#vqConsent button{background:#36452a;cursor:pointer;flex:1}
-#vqConsent small{display:block;margin-top:6px;color:#88364c}
 @media(max-width:670px){
  #vql .garden,#vql .garden.reading{background:#ffedcf}
  #vql .landscape{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
@@ -422,10 +412,7 @@ button.floral-accent:is(:hover,:focus-visible) .petal{scale:1.32}
  #vql .disc{margin:30px auto 24px}
  #vql .garden:not(.reading){padding-bottom:59px}
 }
-body[style*="overflow: hidden"] #vqConsent{display:none!important}
 #infos>button.floral-accent{opacity:.9}
-#infos>button.floral-accent:after{content:"✧  " attr(data-hint);font:italic 600 17px/1.1 var(--vq-font-reading);top:90px;left:36px;width:94px;letter-spacing:0;color:#754625;transform:rotate(-18deg);animation:none;opacity:1}
-@media(max-width:900px){#infos>button.floral-accent:after{font-size:20px;transform:none}}
 @media(max-width:670px){
  #vql .start h2{position:relative;left:2.5%;max-width:70%}
  #vql .start .kicker{padding-inline:28px}
@@ -982,9 +969,12 @@ function wheel(){
  <image href="${logo}" x="-34" y="-58" width="68" height="116" preserveAspectRatio="xMidYMid meet"/></svg>
  <svg class="needle" viewBox="0 0 80 96" aria-hidden="true"><path d="M40 89L8 33Q1 1 40 2Q79 1 72 33Z" fill="url(#vqBrass)" stroke="#874e20" stroke-width="2"/><path d="M40 48L23 31C10 16 31 5 40 19C49 5 70 16 57 31Z" fill="#992f44" stroke="#fff0b0" stroke-width="2"/></svg>`;
 }
+const flowers='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const item of entries)item.target.classList.toggle('vq-in-view',item.isIntersecting&&item.intersectionRatio>=.55);
+},{threshold:[0,.55]}):null;
 function refresh(){
  let name=texts[language()].open;
- document.querySelectorAll('button.floral-accent').forEach(el=>{el.setAttribute('aria-label',name);el.title=name;el.dataset.hint=['Jouer','Jugar','Play'][language()]});
+ document.querySelectorAll('button.floral-accent').forEach(el=>{el.setAttribute('aria-label',name);el.title=name;flowers?.observe(el)});
 }
 new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 new MutationObserver(refresh).observe(document.getElementById('vq-root'),{childList:true});
@@ -1069,7 +1059,7 @@ dialog.addEventListener('click',e=>{
  else if(b.dataset.do==='save')revealSave(b);else if(b.dataset.do==='spin')spin();else if(b.dataset.id)answer(b);
 });
 dialog.addEventListener('close',()=>{round++;busy=false;(dialog.getAnimations?.({subtree:true})||[]).forEach(a=>a.cancel());view.replaceChildren();$('.petals').replaceChildren();document.body.style.overflow=overflow;opener?.focus?.({preventScroll:true})});
-// Named scores and the visitor counter have independent identifiers.
+// A score is sent only after the guest submits the optional form.
 const endpoint=JSON.parse(document.getElementById('vq-rsvp-config').textContent).endpoint;
 const production=location.hostname==='mariage-victoria-quentin.github.io'&&location.pathname.startsWith('/17072027/')&&!new URLSearchParams(location.search).has('vq_test');
 const live=!!endpoint&&production;
@@ -1129,41 +1119,6 @@ dialog.addEventListener('submit',async e=>{
  else{Array.from(form.elements).forEach(i=>i.disabled=false);$('.saveLink').hidden=false}
  pan.scrollTop=pan.scrollHeight;
 });
-function visitorChoice(){
- const key='vq-browser-choice-1',lifetime=180*86400000;
- const copy=[
- ['Compter votre visite ?','Un identifiant aléatoire sur ce navigateur pendant 180 jours nous aide à compter chaque navigateur une seule fois.','En savoir plus','Avec votre accord, notre feuille Google conserve une clé dérivée de cet identifiant et la date du premier accord, sans lien avec votre RSVP ou vos scores. Vous pouvez changer d’avis en bas de page.','Accepter','Refuser','Mes choix de mesure d’audience','Aperçu sans envoi'],
- ['¿Contamos tu visita?','Un identificador aleatorio en este navegador durante 180 días nos permite contarlo una sola vez.','Más información','Con tu permiso guardamos una clave derivada y la fecha del primer consentimiento en nuestra hoja de Google, sin vincularlas a tu asistencia ni a tus puntos. Puedes cambiar de opinión al pie de página.','Aceptar','Rechazar','Preferencias de medición','Vista previa sin envío'],
- ['May we count your visit?','A random ID stored in this browser for 180 days helps us count it only once.','Learn more','With your permission, our Google Sheet stores a derived key and the date you first agreed. This is separate from your RSVP and scores. You can change your choice in the footer.','Accept','Decline','Visitor counting preferences','Preview only. No data sent']
- ];
- const panel=document.createElement('aside'),prefs=document.createElement('button');
- prefs.type='button';prefs.id='vqPrefs';panel.id='vqConsent';panel.hidden=true;
- document.body.append(prefs,panel);
- function read(){try{const s=JSON.parse(localStorage.getItem(key));if(s?.until>Date.now())return s;localStorage.removeItem(key)}catch{}return null}
- let saved=read(),sending=false;
- function render(){
-  const w=copy[language()];prefs.textContent=w[6];
-  panel.innerHTML='<strong>'+w[0]+'</strong><p>'+w[1]+'</p><details><summary>'+w[2]+'</summary>'+w[3]+'</details>'+(live?'':'<small>'+w[7]+'</small>')+'<div><button type="button">'+w[4]+'</button><button type="button">'+w[5]+'</button></div>';
-  panel.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
-   panel.hidden=true;
-   saved=!i&&saved?.id?saved:{until:Date.now()+lifetime,id:!i&&live?uuid():null};
-   try{localStorage.setItem(key,JSON.stringify(saved))}catch{return}
-   send();
-  });
- }
- async function send(){
-  if(!live||sending||!saved?.id||saved.confirmed||saved.until<=Date.now()||document.visibilityState!=='visible')return;
-  const eventId=saved.id;sending=true;
-  const ok=await submit({action:'vq_browser',eventId,consent:'yes'});sending=false;
-  if(ok&&read()?.id===eventId){saved.confirmed=true;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}}
- }
- render();panel.hidden=!!saved;
- prefs.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};
- new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- addEventListener('storage',e=>{if(e.key===key||!e.key){saved=read();panel.hidden=!!saved}});
- document.addEventListener('visibilitychange',send);addEventListener('online',send);send();
-}
-visitorChoice();
 
 if(new URLSearchParams(location.search).get('roue')==='1')requestAnimationFrame(()=>requestAnimationFrame(()=>open(document.querySelector('#histoire button.floral-accent'))));
 })();
